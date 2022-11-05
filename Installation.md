@@ -22,12 +22,38 @@
   - install nodemon `npm i -g nodemon`
   - next run `nodemon index.js`
   - after install the nodemon and run it you can receive the message with 
-    ```js
-    wss.on('connecion', function(){
-        
-    })
-    ```
+  ```javascript
+   const WebSocket = require('ws')
 
+   const wss = new WebSocket.Server({
+      port: 9876
+   })
+
+   wss.on('connection', function(ws){
+      ws.send("Hello from the server")
+   })
+  ```
+- to get the message data of client from the server
+```javascript
+ws.on('message',function(data){
+   console.log(data)
+})
+```
+- to get the message data of server from the client
+```javascript
+ws.onmessage=function(data, isBinary){
+    const message = isBinary ? data : data.toString();
+    console.log(message)
+}
+```
+
+- resend back the message of client from the server
+```javascript
+ws.on('message',function message(data, isBinary){
+   const message = isBinary ? data : data.toString();
+   ws.send(message)
+})
+```
 
 
 
