@@ -55,7 +55,34 @@ ws.on('message',function message(data, isBinary){
 })
 ```
 
+- To make a connection from client side
+```javascript
+const url = 'ws://localhost:9876/websocket'
+const server = new WebSocket(url)
 
+server.onopen = function(){
+    server.send("Hi")
+    server.send("this is lim")
+}
+```
+
+- add multiple client in the server
+```javascript
+wss.on('connection', function(ws){
+    //ws.send("Hello from the server")
+    ws.on('message',function message(data, isBinary){
+       const message = isBinary ? data : data.toString();
+       //ws.send(message)
+       wss.clients.forEach(function each(client){
+           if(client.readyState === WebSocket.OPEN){
+                client.send(message)
+           }
+       })
+    })
+})
+```
+- webSocket readyState
+  - ![image](https://user-images.githubusercontent.com/55839355/200106912-896e6aab-a9a7-4c52-a964-3b3d1668e071.png)
 
 
 
